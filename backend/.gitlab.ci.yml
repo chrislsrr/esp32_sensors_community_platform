@@ -1,0 +1,15 @@
+default:
+  before_script:
+    - docker info
+    - docker login registry.merlinletekos.com -u gitlab-ci -p $NEXUS_PASSWORD
+
+build_image_stable:
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    DOCKER_DRIVER: overlay2 # not sure if this is needed
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+    - docker build -t registry.merlinletekos.com/sensor-sensei/backend:latest .
+    - docker push registry.merlinletekos.com/sensor-sensei/backend:latest

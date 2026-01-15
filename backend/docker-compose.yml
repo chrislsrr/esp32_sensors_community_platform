@@ -1,0 +1,22 @@
+version: '3.7'
+services:
+  sensor-sensei-back:
+    container_name: sensor-sensei-back
+    restart: unless-stopped
+    image: registry.merlinletekos.com/sensor-sensei/backend:latest
+    env_file:
+      - .env
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.back-ss.tls=true"
+      - "traefik.http.routers.back-ss.rule=Host(`backend.epitech-listenbourg.eu`)"
+      - "traefik.http.services.back-ss.loadbalancer.server.port=3000"
+      - "traefik.http.routers.back-ss.entrypoints=websecure"
+      - "traefik.http.routers.back-ss.service=back-ss"
+      - "traefik.http.routers.back-ss.tls.certresolver=certbot"
+    networks:
+      - traefik_proxy
+
+networks:
+  traefik_proxy:
+    external: true
